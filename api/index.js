@@ -46,8 +46,10 @@ function liveAccess(req, body) {
 function allowedImageUrl(req, url) {
   try {
     const u = new URL(abs(req, url));
-    const own = new URL(origin(req));
-    return u.protocol === 'https:' && (u.host === own.host || u.host === CLOTHSY_RESULT_HOST) ? u.toString() : null;
+    // Our own host: the configured public origin, or the domain this request came in on
+    // (the app is served on more than one *.vercel.app alias).
+    const own = new Set([new URL(origin(req)).host, req.headers['x-forwarded-host'] || req.headers.host].filter(Boolean));
+    return u.protocol === 'https:' && (own.has(u.host) || u.host === CLOTHSY_RESULT_HOST) ? u.toString() : null;
   } catch { return null; }
 }
 
