@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Second Look: an accessible virtual try-on</title>
+  <meta name="description" content="Second Look is a screen-reader-first virtual try-on. Try clothes on a photo of yourself, then hear an honest, specific description of how they look on you.">
+  <meta name="theme-color" content="#1b1530">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <p class="brand"><span aria-hidden="true" class="logo">◐</span> Second Look</p>
+      <nav aria-label="Sections">
+        <ul class="nav">
+          <li><a href="#step-you">You</a></li>
+          <li><a href="#step-piece">The piece</a></li>
+          <li><a href="#result">Your look</a></li>
+          <li><a href="#closet">Closet</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <section class="intro" aria-labelledby="h-intro">
+        <h1 id="h-intro">Try it on. Then hear how it really looks.</h1>
+        <p class="lede">Second Look puts a piece of clothing on a photo of you using AI, then describes the result like an honest friend would: the colour in everyday terms, how it fits, how it sits against your skin and hair, and what to wear it with.</p>
+        <p id="mode-banner" class="banner" role="note">Checking the try-on service…</p>
+      </section>
+
+      <!-- Settings: voice, speed, contrast, text size, voice commands -->
+      <section class="panel settings" aria-labelledby="h-settings">
+        <h2 id="h-settings">How Second Look talks to you</h2>
+        <div class="settings-grid">
+          <div class="field">
+            <input type="checkbox" id="opt-voice" checked>
+            <label for="opt-voice">Read descriptions aloud with Second Look's voice</label>
+            <p class="hint" id="opt-voice-hint">Turn this off if you prefer to hear everything through your own screen reader.</p>
+          </div>
+          <div class="field">
+            <label for="opt-rate">Speaking speed</label>
+            <input type="range" id="opt-rate" min="0.6" max="2" step="0.1" value="1" aria-describedby="opt-rate-val">
+            <output id="opt-rate-val" for="opt-rate">1.0 times</output>
+          </div>
+          <div class="field">
+            <label for="opt-voice-name">Voice</label>
+            <select id="opt-voice-name"><option value="">Device default</option></select>
+          </div>
+          <div class="field">
+            <input type="checkbox" id="opt-contrast">
+            <label for="opt-contrast">High contrast</label>
+          </div>
+          <div class="field">
+            <input type="checkbox" id="opt-large">
+            <label for="opt-large">Large text</label>
+          </div>
+          <div class="field">
+            <button type="button" id="btn-listen" class="btn" aria-pressed="false">Turn on voice commands</button>
+            <p class="hint" id="listen-hint">Say "try this", "describe again", "compare", "save", "slower", "faster", "stop", or "question" followed by what you want to know.</p>
+          </div>
+        </div>
+        <details class="shortcuts">
+          <summary>Keyboard shortcuts</summary>
+          <ul>
+            <li><kbd>Alt</kbd> + <kbd>T</kbd>: try it on</li>
+            <li><kbd>Alt</kbd> + <kbd>D</kbd>: describe again</li>
+            <li><kbd>Alt</kbd> + <kbd>C</kbd>: compare with the previous look</li>
+            <li><kbd>Alt</kbd> + <kbd>S</kbd>: save to closet</li>
+            <li><kbd>Alt</kbd> + <kbd>Q</kbd>: ask a question about this look</li>
+            <li><kbd>Alt</kbd> + <kbd>X</kbd>: stop speaking</li>
+            <li><kbd>Alt</kbd> + <kbd>V</kbd>: voice commands on or off</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Step 1 -->
+      <section class="panel" id="step-you" aria-labelledby="h-you">
+        <h2 id="h-you"><span class="step">Step 1</span> You</h2>
+        <fieldset class="consent">
+          <legend>Before we start</legend>
+          <div class="field">
+            <input type="checkbox" id="consent" aria-describedby="consent-desc">
+            <label for="consent">I am 18 or older, and I agree to my photo being sent to Clothsy AI to make a try-on preview.</label>
+          </div>
+          <p class="hint" id="consent-desc">Your own photo is processed only to make your try-on. Second Look does not store it on its server; saved looks stay in this browser. Demo models are synthetic adults made with AI.</p>
+        </fieldset>
+
+        <fieldset class="choose-person">
+          <legend>Whose photo should we use?</legend>
+          <ul class="people" id="people-list"></ul>
+          <div class="own-photo">
+            <h3>Or use your own photo</h3>
+            <div class="row">
+              <button type="button" class="btn primary" id="btn-camera">Take a photo with voice guidance</button>
+              <button type="button" class="btn" id="btn-file">Choose a photo file</button>
+              <input type="file" id="photo-file" accept="image/jpeg,image/png" hidden aria-label="Photo file">
+            </div>
+            <p class="hint">Works best: you alone, facing the camera, head to feet in the picture, in good light.</p>
+          </div>
+        </fieldset>
+        <p id="person-status" class="status" role="status" aria-live="polite"></p>
+        <img id="person-preview" class="person-preview" alt="" hidden>
+      </section>
+
+      <!-- Step 2 -->
+      <section class="panel" id="step-piece" aria-labelledby="h-piece">
+        <h2 id="h-piece"><span class="step">Step 2</span> The piece</h2>
+        <form id="product-form" class="product-form" novalidate>
+          <label for="product-url">Paste a link to a product page</label>
+          <div class="row">
+            <input type="url" id="product-url" inputmode="url" placeholder="https://shop.example.com/products/linen-shirt" aria-describedby="product-hint">
+            <button type="submit" class="btn">Use this link</button>
+          </div>
+          <p class="hint" id="product-hint">Second Look reads the product name, photo and details from the page.</p>
+        </form>
+        <h3 id="h-catalog">Or pick from the demo catalog</h3>
+        <ul class="catalog" id="catalog-list" aria-labelledby="h-catalog"></ul>
+        <p id="garment-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- Step 3 -->
+      <section class="panel" id="step-try" aria-labelledby="h-try">
+        <h2 id="h-try"><span class="step">Step 3</span> Try it on</h2>
+        <p id="selection-summary" class="summary">Choose a photo and a piece first.</p>
+        <div class="field access" id="access-field" hidden>
+          <label for="access-code">Live try-on access code</label>
+          <input type="text" id="access-code" autocomplete="off" aria-describedby="access-hint">
+          <p class="hint" id="access-hint">This demo has a few free try-on credits, so live try-ons with your own photo or a shop link need a code. Ada and Tunde's catalog looks are ready without one.</p>
+        </div>
+        <button type="button" class="btn primary big" id="btn-try" aria-keyshortcuts="Alt+T">Try it on</button>
+        <div id="progress" class="progress" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- Result -->
+      <section class="panel" id="result" aria-labelledby="h-result" tabindex="-1">
+        <h2 id="h-result">Your look</h2>
+        <div id="result-empty" class="empty"><p>Your try-on will appear here, with a full description.</p></div>
+        <div id="result-body" hidden>
+          <div class="result-grid">
+            <figure class="result-figure">
+              <img id="result-img" alt="">
+              <figcaption><strong>AI-generated try-on.</strong> Made with Clothsy AI. The real fit, colour and drape may differ.</figcaption>
+            </figure>
+            <div class="result-text">
+              <h3 id="result-title" class="result-title"></h3>
+              <div class="actions" role="group" aria-label="Look actions">
+                <button type="button" class="btn" id="btn-describe" aria-keyshortcuts="Alt+D">Describe again</button>
+                <button type="button" class="btn" id="btn-fresh">Fresh description</button>
+                <button type="button" class="btn" id="btn-compare" aria-keyshortcuts="Alt+C">Compare with previous</button>
+                <button type="button" class="btn" id="btn-save" aria-keyshortcuts="Alt+S">Save to closet</button>
+                <button type="button" class="btn ghost" id="btn-stop" aria-keyshortcuts="Alt+X">Stop speaking</button>
+              </div>
+              <div id="description" class="description" aria-live="off"></div>
+              <div id="comparison" class="comparison" hidden></div>
+            </div>
+          </div>
+
+          <section class="ask" aria-labelledby="h-ask">
+            <h3 id="h-ask">Ask a question about this look</h3>
+            <ol id="chat-log" class="chat-log" aria-live="polite" aria-relevant="additions"></ol>
+            <form id="ask-form" class="row" novalidate>
+              <label for="ask-input" class="visually-hidden">Your question</label>
+              <input type="text" id="ask-input" maxlength="300" placeholder="Will this show sweat? Is it too formal for a wedding?" aria-keyshortcuts="Alt+Q">
+              <button type="submit" class="btn primary">Ask</button>
+            </form>
+            <div class="chips" role="group" aria-label="Suggested questions">
+              <button type="button" class="chip" data-q="Will this show sweat?">Will this show sweat?</button>
+              <button type="button" class="chip" data-q="Is it too formal for a wedding?">Is it too formal for a wedding?</button>
+              <button type="button" class="chip" data-q="What shoes should I wear with it?">What shoes should I wear with it?</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Closet -->
+      <section class="panel" id="closet" aria-labelledby="h-closet">
+        <h2 id="h-closet">Your closet</h2>
+        <p class="hint">Saved looks stay on this device. Each one has a short spoken summary.</p>
+        <ul id="closet-list" class="closet-list"></ul>
+        <p id="closet-empty" class="empty">Nothing saved yet. Save a look and it will appear here.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Try-on images are generated by <a href="https://clothsyai.fabricvton.com/">Clothsy AI</a> and labelled as AI-generated. Descriptions are written by an AI vision model and can be wrong; check the label for fabric and care. Built for HackTheFashion Global '26, track "Fashion for Everyone". <a href="https://github.com/skymiller1509-blip/second-look">Source code</a>.</p>
+    </div>
+  </footer>
+
+  <!-- Guided camera -->
+  <dialog id="camera-dialog" aria-labelledby="h-camera" aria-describedby="camera-guide">
+    <h2 id="h-camera">Guided photo</h2>
+    <p class="hint">Prop your phone or laptop up about two to three metres away, at waist height. I will tell you where to move, then take the photo on my own.</p>
+    <div class="camera-stage">
+      <video id="camera-video" playsinline muted aria-hidden="true"></video>
+      <canvas id="camera-canvas" hidden></canvas>
+    </div>
+    <p id="camera-guide" class="camera-guide" role="status" aria-live="assertive">Starting the camera…</p>
+    <div class="row">
+      <button type="button" class="btn primary" id="btn-snap">Take photo now</button>
+      <button type="button" class="btn" id="btn-camera-close">Cancel</button>
+    </div>
+  </dialog>
+
+  <div id="announcer" class="visually-hidden" role="status" aria-live="polite"></div>
+  <div id="alerter" class="visually-hidden" role="alert"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
