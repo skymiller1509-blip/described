@@ -14,6 +14,7 @@ test('voice commands', () => {
   assert.deepEqual(parseCommand('slower please'), { cmd: 'slower' });
   assert.deepEqual(parseCommand('question is it too formal for a wedding'), { cmd: 'ask', arg: 'is it too formal for a wedding' });
   assert.deepEqual(parseCommand('will this show sweat'), { cmd: 'ask', arg: 'will this show sweat' });
+  assert.deepEqual(parseCommand('hey described does this green suit me'), { cmd: 'ask', arg: 'does this green suit me' });
   assert.equal(parseCommand('banana'), null);
 });
 

@@ -44,7 +44,7 @@ export const recognitionSupported = () => Boolean(Recognition);
 export function parseCommand(raw) {
   const t = String(raw || '').toLowerCase().replace(/[.,!?]/g, ' ').replace(/\s+/g, ' ').trim();
   if (!t) return null;
-  const q = t.match(/^(?:question|ask|hey second look|second look)\s+(.+)$/);
+  const q = t.match(/^(?:question|ask|hey described)\s+(.+)$/);
   if (q) return { cmd: 'ask', arg: q[1] };
   if (/\b(try (this|it)( on)?|try on)\b/.test(t)) return { cmd: 'try' };
   if (/\b(describe( it)? again|repeat|say (that|it) again|read (it )?again)\b/.test(t)) return { cmd: 'describe' };

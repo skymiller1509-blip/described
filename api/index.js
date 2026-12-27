@@ -1,4 +1,4 @@
-// Second Look API: one Vercel Node function, routed by path.
+// Described API: one Vercel Node function, routed by path.
 // All Clothsy and Groq calls happen here; no key ever reaches the browser.
 
 import { randomUUID, timingSafeEqual, createHash } from 'node:crypto';

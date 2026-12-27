@@ -38,7 +38,7 @@ function announce(msg, { speakIt = true, assertive = false } = {}) {
 }
 
 // ---------- settings
-const SETTINGS_KEY = 'second-look-settings';
+const SETTINGS_KEY = 'described-settings';
 function loadSettings() {
   let s = {};
   try { s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'); } catch {}
@@ -422,7 +422,7 @@ async function ask(question) {
     });
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || 'Could not answer that.');
-    pending.replaceChildren(el('span', { class: 'visually-hidden', text: 'Second Look: ' }), d.answer);
+    pending.replaceChildren(el('span', { class: 'visually-hidden', text: 'Described: ' }), d.answer);
     state.chat.push({ q, a: d.answer });
     speak(d.answer);
   } catch (e) { pending.textContent = e.message; speak(e.message); }
@@ -533,7 +533,7 @@ async function loadHealth() {
     renderCatalogReadiness();
     updateSummary();
   } catch {
-    $('#mode-banner').textContent = 'Could not reach the Second Look server. Check your connection.';
+    $('#mode-banner').textContent = 'Could not reach the Described server. Check your connection.';
   }
 }
 

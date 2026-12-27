@@ -31,4 +31,4 @@ export const server = http.createServer(async (req, res) => {
     res.end(await readFile(file));
   } catch { res.statusCode = 404; res.end('not found'); }
 });
-server.listen(process.env.PORT || 3000, () => console.log(`Second Look on http://localhost:${process.env.PORT || 3000}`));
+server.listen(process.env.PORT || 3000, () => console.log(`Described on http://localhost:${process.env.PORT || 3000}`));

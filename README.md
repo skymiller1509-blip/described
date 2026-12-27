@@ -1,23 +1,22 @@
-# Second Look
+# Described
 
-**An accessible virtual try-on for blind and low-vision shoppers.**
+**Described: an accessible virtual try-on that tells blind and low-vision shoppers how clothes look on them.**
 Try a piece of clothing on a photo of yourself with the Clothsy AI try-on API, then hear an honest, specific description of how it looks on you: the colour in everyday terms, the fit and length, how it sits against your skin and hair, where you could wear it, and what to pair it with.
 
-- **Live app:** https://second-look-a11y.vercel.app
+- **Live app:** https://described-a11y.vercel.app
+- **Code:** https://github.com/skymiller1509-blip/described
 - **Hackathon:** HackTheFashion Global '26, track **Fashion for Everyone**
 - **License:** MIT
 
-> Note: the project name is shared by an unrelated HackTheFashion entry (a closet-aware buy/skip tool). This repo is the screen-reader-first accessibility project.
-
 ## Why
 
-Virtual try-on is a visual feature. For someone who can't see the screen, a generated image of them wearing a dress is just another picture they can't check. A sighted friend in a changing room answers questions like "Does this green work on me?", "Where does the hem land?", "Is this too much for a wedding?" Second Look tries to be that friend, while staying honest that the image is an AI preview.
+Virtual try-on is a visual feature. For someone who can't see the screen, a generated image of them wearing a dress is just another picture they can't check. A sighted friend in a changing room answers questions like "Does this green work on me?", "Where does the hem land?", "Is this too much for a wedding?" Described tries to be that friend, while staying honest that the image is an AI preview.
 
 ## What it does
 
 1. **Consent first.** The shopper confirms they're an adult and agree to their photo being processed. The server refuses any try-on without `consent: true`.
 2. **Your photo, guided by voice.** A guided camera speaks framing instructions ("move a little to your left", "step back so I can see your feet", "it is quite dark") using an on-device pose model, then counts down and takes the photo itself. Uploading a file works too. Two synthetic adult demo models (made with AI, not real people) are available.
-3. **The piece.** Paste a product link (Second Look reads the product name, photo and details from JSON-LD / Open Graph) or pick from a demo catalog where every item has real alt text plus colour, feel, fit and care notes.
+3. **The piece.** Paste a product link (Described reads the product name, photo and details from JSON-LD / Open Graph) or pick from a demo catalog where every item has real alt text plus colour, feel, fit and care notes.
 4. **Try it on.** The server calls Clothsy, polls for the result, and announces progress.
 5. **Hear the look.** A vision model describes the result in warm, plain language, read aloud with the Web Speech API at an adjustable rate (and always shown as text for screen readers).
 6. **Compare** with the previous look, **ask a question** ("Will this show sweat?", "Is it too formal for a wedding?"), and **save** looks to a closet with short spoken summaries.

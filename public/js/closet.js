@@ -1,7 +1,7 @@
 // Saved looks, kept in this browser only (IndexedDB). Live try-on images are copied as bytes,
 // because Clothsy result links expire after 24 hours. Demo looks are stored by path.
 
-const DB = 'second-look';
+const DB = 'described';
 const STORE = 'closet';
 
 function open() {

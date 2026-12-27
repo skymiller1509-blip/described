@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
-const BASE = process.env.SL_BASE || 'https://second-look-a11y.vercel.app';
+const BASE = process.env.SL_BASE || 'https://described-a11y.vercel.app';
 const TOKEN = readFileSync(new URL('./.admin-token', import.meta.url), 'utf8').trim();
 const DATA_FILE = new URL('../lib/looks-data.js', import.meta.url);
 const RESULTS_DIR = new URL('../public/demo/results/', import.meta.url);
