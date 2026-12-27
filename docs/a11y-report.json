@@ -1,0 +1,40 @@
+[
+  {
+    "label": "home (default)",
+    "violations": [],
+    "passes": 47
+  },
+  {
+    "label": "keyboard reachability",
+    "reachedStops": 25,
+    "missing": []
+  },
+  {
+    "label": "focus moves to result",
+    "focused": "result"
+  },
+  {
+    "label": "after try-on (default)",
+    "violations": [],
+    "passes": 47
+  },
+  {
+    "label": "after try-on (high contrast)",
+    "violations": [],
+    "passes": 47
+  },
+  {
+    "label": "after try-on (large text)",
+    "violations": [],
+    "passes": 47
+  },
+  {
+    "label": "reflow 320px",
+    "horizontalScroll": false
+  },
+  {
+    "label": "mobile 320px",
+    "violations": [],
+    "passes": 47
+  }
+]

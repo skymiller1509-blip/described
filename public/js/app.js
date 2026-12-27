@@ -121,7 +121,7 @@ function usePhoto(dataUrl, how) {
 function renderCatalog() {
   $('#catalog-list').replaceChildren(...CATALOG.map((g) => el('li', {},
     el('article', { class: 'card', id: `garment-${g.id}`, 'aria-labelledby': `gt-${g.id}` },
-      el('img', { src: g.image, alt: g.alt, loading: 'lazy', width: 1024, height: 1024 }),
+      el('img', { src: g.image, alt: g.alt, width: 1024, height: 1024 }),
       el('h4', { id: `gt-${g.id}`, text: g.title }),
       el('p', { class: 'ready-tag', 'data-ready': g.id }),
       el('details', {},
@@ -309,9 +309,18 @@ async function showLook(look) {
   const img = $('#result-img');
   img.src = look.resultUrl;
   img.alt = `AI-generated try-on preview of ${look.who === 'you' ? 'you' : look.who} wearing the ${look.title}. Description below.`;
+  $('.result-figure figcaption').innerHTML = look.mock
+    ? '<strong>Mock placeholder, not a try-on.</strong> This server has no Clothsy key, so it shows the original photo.'
+    : '<strong>AI-generated try-on.</strong> Made with Clothsy AI. The real fit, colour and drape may differ.';
+  if (look.mock) img.alt = `Mock placeholder: the original photo, not a try-on of the ${look.title}.`;
   $('#result-title').textContent = `${look.title}${look.who === 'you' ? ' on you' : ` on ${look.who}`}`;
   $('#btn-compare').setAttribute('aria-disabled', state.history.length ? 'false' : 'true');
   $('#result').focus();
+  if (look.mock) {
+    $('#description').replaceChildren(el('p', { text: 'No description for a mock placeholder. With a Clothsy key on the server, the real try-on is described here.' }));
+    announce('Mock placeholder shown. There is no Clothsy key on this server.');
+    return;
+  }
   $('#description').replaceChildren(el('p', { text: 'Writing your description…' }));
   await describe({ fresh: false });
 }
